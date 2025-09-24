@@ -1,106 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>BenjaminStormWork</title>
-</head>
-<style>
-    body{
-        margin: 0;
-        padding: 0;
-        font-family: Arial, sans-serif;
-        background: url("./icons/IMG_20240919_165223_1.jpg") no-repeat center center fixed;
-        display: flex;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BenjaminStormWork</title>
+  <style>
+    /* 全局变量和基础样式 */
+    :root {
+      --primary-color: #14ccff;
+      --primary-dark: #0ca5d1;
+      --primary-light: #e6f9ff;
+      --text-color: #333;
+      --text-light: #666;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --border-radius: 8px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                  url("icons/xy.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    /* 头部样式 */
+    header {
+      background-color: rgba(20, 204, 255, 0.95);
+      backdrop-filter: blur(5px);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 导航菜单 */
+    .headerNav ul {
+      display: flex;
+      list-style: none;
+      gap: 5px;
+    }
+
+    .headerNav li a {
+      text-decoration: none;
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .headerNav li a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .headerNav li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--white);
+      transform: translateX(-50%);
+      transition: var(--transition);
+    }
+
+    .headerNav li a:hover::after {
+      width: 80%;
+    }
+
+    /* 主内容区 */
+    .bodyPage {
+      flex: 1;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .hero-section {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 60px 40px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .hero-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-section h1 {
+      font-size: 2.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background-color: var(--white);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      width: calc(33.333% - 20px);
+      min-width: 280px;
+      transition: var(--transition);
+      border-top: 4px solid var(--primary-color);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+    }
+
+    /* 项目展示区 */
+    .projects-section {
+      margin-top: 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 40px;
+      font-size: 2rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+
+    .project-content {
+      padding: 20px;
+    }
+
+    .project-title {
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .project-description {
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+
+    .project-link {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .project-link:hover {
+      background-color: var(--primary-dark);
+      transform: translateX(5px);
+    }
+
+    /* 页脚 */
+    footer {
+      background-color: rgba(20, 204, 255, 0.95);
+      color: var(--white);
+      padding: 30px 0;
+      text-align: center;
+      margin-top: auto;
+      backdrop-filter: blur(5px);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .social-link {
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      transform: translateY(-5px);
+      color: var(--primary-light);
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 992px) {
+      .header-container {
         flex-direction: column;
-        min-height: 100vh;
+        gap: 15px;
+      }
+
+      .headerNav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-section {
+        padding: 40px 20px;
+      }
+
+      .hero-section h1 {
+        font-size: 2rem;
+      }
     }
-    header{
-        position: fixed;
-        top: 0;
-        left: 0;
+
+    @media (max-width: 768px) {
+      .feature-card {
+        width: calc(50% - 15px);
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .feature-card {
         width: 100%;
-        background-color: rgba(20, 204, 255, 0.94);
-    }
-    #logo{
-        top: 10px;
-        width: 50px;
-        height: 50px;
-    }
-    .headerNav ul{
-        display: flex;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-    .headerNav li{
-        flex: 1;
-        text-align: center;
+      }
 
-    }
-    .headerNav a{
-        display: block;
-        padding: 10px;
-        text-decoration: none;
-        color: #333;
-        border: 1px solid #ddd;
-        box-sizing: border-box;
-    }
-    .headerNav a:hover{
-        background-color: #e0e0e0;
-    }
-    .bodyPage{
-        margin-top: 100px;
-        padding: 20px;
-    }
-        .bodyPage{
-        margin-top: 100px;
-        padding: 20px;
-        flex: 1;
-    }
-    footer{
-        background-color: rgba(20, 204, 255, 0.94);
-        padding: 20px;
-        text-align: center;
-        margin-top: auto;
-    }
+      .headerNav li a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
 
-</style>
+      .hero-section h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+  <!-- Font Awesome for icons1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
 <body>
 <header>
-    <h1><img src="icons/logo.png" alt="" id="logo">Benjamin Storm</h1>
+  <div class="header-container">
+    <div class="header-brand">
+      <img src="icons/logo.png" alt="Logo" id="logo">
+      <h1>Benjamin Storm</h1>
+    </div>
     <nav class="headerNav">
-        <ul>
-            <li>
-                <a href="index.html">Home</a>
-            </li>
-            <li>
-                <a href="https://gitee.com/BenjaminHarroldWindsor">Gitte</a>
-            </li>
-            <li>
-                <a href="https://gitcode.com/Benjamin_Harmony">GitCode</a>
-            </li>
-            <li>
-                <a href="https://gitcode.com/Benjamin_Harmony/learnCangjie.git">Cangjie</a>
-            </li>
-            <li>
-                <a href="icons/developer.jpg">Developer</a>
-            </li>
-        </ul>
+      <ul>
+        <li>
+          <a href="index.html">Home</a>
+        </li>
+        <li>
+          <a href="https://gitee.com/BenjaminHarroldWindsor">Gitte</a>
+        </li>
+        <li>
+          <a href="https://gitcode.com/Benjamin_Harmony">GitCode</a>
+        </li>
+        <li>
+          <a href="https://gitcode.com/Benjamin_Harmony/learnCangjie.git">Cangjie</a>
+        </li>
+        <li>
+          <a href="icons/developer.jpg">Developer</a>
+        </li>
+      </ul>
     </nav>
+  </div>
 </header>
+
 <div class="bodyPage">
+  <section class="hero-section">
     <h1>Welcome to BenjaminStormWork</h1>
     <p>Welcome to my website! Here you will find information about my projects, skills, and interests. I hope you enjoy your visit!</p>
-    <p>Here are some of the things you can find on my website:</p>
-    <ul>
-        <li>My projects</li>
-    </ul>
+  </section>
+
+  <section class="features-section">
+    <h2 class="section-title">What You'll Find Here</h2>
+    <div class="feature-list">
+      <div class="feature-card">
+        <h3><i class="fas fa-code"></i> My Projects</h3>
+        <p>Explore my latest coding projects, including web applications, utilities, and experiments.</p>
+      </div>
+      <div class="feature-card">
+        <h3><i class="fas fa-laptop-code"></i> Development Skills</h3>
+        <p>Learn about my technical expertise and programming languages I work with.</p>
+      </div>
+      <div class="feature-card">
+        <h3><i class="fas fa-book"></i> Learning Resources</h3>
+        <p>Access resources I've created or found helpful in my development journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-image">
+          <img src="./icons/iu.jpg" alt="Project Image">
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Cangjie Learning Tool</h3>
+          <p class="project-description">A web application to help users learn the Cangjie input method.</p>
+          <a href="https://gitcode.com/Benjamin_Harmony/learnCangjie.git" class="project-link">View Project</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-image">
+          <img src="icons/xiyang.jpg" alt="Project Image">
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Personal Portfolio</h3>
+          <p class="project-description">A showcase of my skills, projects, and professional journey.</p>
+          <a href="#" class="project-link">Coming Soon</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-image">
+          <img src="icons/sushedaolu.jpg" alt="Project Image">
+        </div>
+        <div class="project-content">
+          <h3 class="project-title">Utility Applications</h3>
+          <p class="project-description">Useful tools and applications for everyday tasks.</p>
+          <a href="#" class="project-link">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
+  <div class="footer-content">
+    <div class="social-links">
+      <a href="https://github.com/BenjaminHarlord" class="social-link"><i class="fab fa-github"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+    </div>
     <p>Copyright © 2024 BenjaminStormWork. All rights reserved.</p>
     <p>ICP备案信息 辽ICP备2025059065号-1</p>
+  </div>
 </footer>
-</body>
 
+<script>
+  // 添加一些简单的交互效果
+  document.addEventListener('DOMContentLoaded', function() {
+    // 滚动时改变导航栏样式
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.padding = '10px 0';
+        header.style.backgroundColor = 'rgba(20, 204, 255, 0.98)';
+      } else {
+        header.style.padding = '15px 0';
+        header.style.backgroundColor = 'rgba(20, 204, 255, 0.95)';
+      }
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  });
+</script>
+</body>
 </html>
